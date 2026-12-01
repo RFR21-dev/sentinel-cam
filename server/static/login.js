@@ -1,0 +1,3 @@
+'use strict';
+const form=document.getElementById('login'), msg=document.getElementById('message');
+form.addEventListener('submit',async e=>{e.preventDefault(); const b=form.querySelector('button');b.disabled=true;msg.textContent='Signing in…';try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json','X-Sentinel':'1'},body:JSON.stringify({password:document.getElementById('password').value})});const d=await r.json();if(r.ok) location.replace('/');else msg.textContent=d.error||'Sign in failed';}catch{msg.textContent='Connection failed';}finally{b.disabled=false;}});
